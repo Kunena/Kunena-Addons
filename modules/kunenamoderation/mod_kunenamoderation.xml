@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="module" client="administrator" method="upgrade">
+	<name>mod_kunenamoderation</name>
+	<author>Kunena Team</author>
+	<authorUrl>https://www.kunena.org</authorUrl>
+	<creationDate>2026-12</creationDate>
+	<copyright>(C) 2026 Kunena Team</copyright>
+	<license>GNU General Public License version 3 or later</license>
+	<version>1.0.0</version>
+	<description>MOD_KUNENAMODERATION_XML_DESCRIPTION</description>
+	<namespace path="src">Kunena\Module\KunenaModeration</namespace>
+	<php_minimum>8.1</php_minimum>
+	<files>
+		<folder module="mod_kunenamoderation">services</folder>
+		<folder>language</folder>
+		<folder>src</folder>
+		<folder>tmpl</folder>
+	</files>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field
+					name="count"
+					type="number"
+					default="5"
+					min="1"
+					max="20"
+					filter="integer"
+					label="MOD_KUNENAMODERATION_COUNT"
+					description="MOD_KUNENAMODERATION_COUNT_DESC"
+				/>
+				<field
+					name="show_pending"
+					type="radio"
+					default="1"
+					layout="joomla.form.field.radio.switcher"
+					filter="integer"
+					label="MOD_KUNENAMODERATION_SHOW_PENDING"
+				>
+					<option value="0">JHIDE</option>
+					<option value="1">JSHOW</option>
+				</field>
+				<field
+					name="show_reports"
+					type="radio"
+					default="1"
+					layout="joomla.form.field.radio.switcher"
+					filter="integer"
+					label="MOD_KUNENAMODERATION_SHOW_REPORTS"
+					description="MOD_KUNENAMODERATION_SHOW_REPORTS_DESC"
+				>
+					<option value="0">JHIDE</option>
+					<option value="1">JSHOW</option>
+				</field>
+				<field
+					name="show_bans"
+					type="radio"
+					default="1"
+					layout="joomla.form.field.radio.switcher"
+					filter="integer"
+					label="MOD_KUNENAMODERATION_SHOW_BANS"
+					description="MOD_KUNENAMODERATION_SHOW_BANS_DESC"
+				>
+					<option value="0">JHIDE</option>
+					<option value="1">JSHOW</option>
+				</field>
+				<field
+					name="ban_days"
+					type="number"
+					default="7"
+					min="1"
+					max="365"
+					filter="integer"
+					showon="show_bans:1"
+					label="MOD_KUNENAMODERATION_BAN_DAYS"
+					description="MOD_KUNENAMODERATION_BAN_DAYS_DESC"
+				/>
+			</fieldset>
+			<fieldset name="advanced">
+				<field
+					name="layout"
+					type="modulelayout"
+					class="form-select"
+					validate="moduleLayout"
+					label="JFIELD_ALT_LAYOUT_LABEL"
+				/>
+				<field
+					name="moduleclass_sfx"
+					type="textarea"
+					rows="3"
+					validate="CssIdentifier"
+					label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"
+				/>
+			</fieldset>
+		</fields>
+	</config>
+	<updateservers>
+		<server type="extension" priority="1" name="Kunena Moderation Queue">https://www.kunena.org/index.php?option=com_kunenaextensions&amp;view=updates&amp;format=xml&amp;element=mod_kunenamoderation</server>
+	</updateservers>
+</extension>
