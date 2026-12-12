@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="module" client="site" method="upgrade">
+	<name>mod_kunenahottopics</name>
+	<author>Kunena Team</author>
+	<authorUrl>https://www.kunena.org</authorUrl>
+	<creationDate>2026-12</creationDate>
+	<copyright>(C) 2026 Kunena Team</copyright>
+	<license>GNU General Public License version 3 or later</license>
+	<version>1.0.0</version>
+	<description>MOD_KUNENAHOTTOPICS_XML_DESCRIPTION</description>
+	<namespace path="src">Kunena\Module\KunenaHotTopics</namespace>
+	<php_minimum>8.1</php_minimum>
+	<files>
+		<folder module="mod_kunenahottopics">services</folder>
+		<folder>language</folder>
+		<folder>src</folder>
+		<folder>tmpl</folder>
+	</files>
+	<config>
+		<fields name="params">
+			<fieldset name="basic" addfieldprefix="Kunena\Forum\Administrator\Field">
+				<field
+					name="ordering"
+					type="list"
+					default="replies"
+					label="MOD_KUNENAHOTTOPICS_ORDERING"
+					description="MOD_KUNENAHOTTOPICS_ORDERING_DESC"
+				>
+					<option value="replies">MOD_KUNENAHOTTOPICS_ORDERING_REPLIES</option>
+					<option value="views">MOD_KUNENAHOTTOPICS_ORDERING_VIEWS</option>
+				</field>
+				<field
+					name="days"
+					type="number"
+					default="7"
+					min="1"
+					max="365"
+					filter="integer"
+					label="MOD_KUNENAHOTTOPICS_DAYS"
+					description="MOD_KUNENAHOTTOPICS_DAYS_DESC"
+				/>
+				<field
+					name="count"
+					type="number"
+					default="5"
+					min="1"
+					max="50"
+					filter="integer"
+					label="MOD_KUNENAHOTTOPICS_COUNT"
+					description="MOD_KUNENAHOTTOPICS_COUNT_DESC"
+				/>
+				<field
+					name="categories"
+					type="kunenacategorylist"
+					multiple="true"
+					size="10"
+					class="form-select"
+					label="MOD_KUNENAHOTTOPICS_CATEGORIES"
+					description="MOD_KUNENAHOTTOPICS_CATEGORIES_DESC"
+				/>
+				<field
+					name="subcategories"
+					type="radio"
+					default="1"
+					layout="joomla.form.field.radio.switcher"
+					filter="integer"
+					label="MOD_KUNENAHOTTOPICS_SUBCATEGORIES"
+					description="MOD_KUNENAHOTTOPICS_SUBCATEGORIES_DESC"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="show_category"
+					type="radio"
+					default="1"
+					layout="joomla.form.field.radio.switcher"
+					filter="integer"
+					label="MOD_KUNENAHOTTOPICS_SHOW_CATEGORY"
+				>
+					<option value="0">JHIDE</option>
+					<option value="1">JSHOW</option>
+				</field>
+				<field
+					name="show_bars"
+					type="radio"
+					default="1"
+					layout="joomla.form.field.radio.switcher"
+					filter="integer"
+					label="MOD_KUNENAHOTTOPICS_SHOW_BARS"
+					description="MOD_KUNENAHOTTOPICS_SHOW_BARS_DESC"
+				>
+					<option value="0">JHIDE</option>
+					<option value="1">JSHOW</option>
+				</field>
+			</fieldset>
+			<fieldset name="advanced">
+				<field
+					name="layout"
+					type="modulelayout"
+					class="form-select"
+					validate="moduleLayout"
+					label="JFIELD_ALT_LAYOUT_LABEL"
+				/>
+				<field
+					name="moduleclass_sfx"
+					type="textarea"
+					rows="3"
+					validate="CssIdentifier"
+					label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"
+				/>
+			</fieldset>
+		</fields>
+	</config>
+	<updateservers>
+		<server type="extension" priority="1" name="Kunena Hot Topics">https://www.kunena.org/index.php?option=com_kunenaextensions&amp;view=updates&amp;format=xml&amp;element=mod_kunenahottopics</server>
+	</updateservers>
+</extension>
