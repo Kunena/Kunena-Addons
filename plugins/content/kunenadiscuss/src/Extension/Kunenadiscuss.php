@@ -155,8 +155,10 @@ class Kunenadiscuss extends CMSPlugin implements SubscriberInterface, DatabaseAw
      */
     public function __construct($config)
     {
-        // Do not register plug-in in administration.
-        if (Factory::getApplication()->isClient('administrator')) {
+        // The discussion is shown on the site only. Elsewhere the application is no CMSApplication: under the command line (the
+        // index of Smart Search loads the content plugins) it is the ConsoleApplication, and its assignment to the typed
+        // property below threw a TypeError which stopped the indexer.
+        if (!Factory::getApplication()->isClient('site')) {
             return;
         }
 
