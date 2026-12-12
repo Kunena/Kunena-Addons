@@ -1,0 +1,1 @@
+-- Version 1.0.0: the tables are created by install.mysql.utf8.sql.
