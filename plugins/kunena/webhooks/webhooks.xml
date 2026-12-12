@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="kunena" method="upgrade">
+	<name>plg_kunena_webhooks</name>
+	<author>Kunena Team</author>
+	<authorUrl>https://www.kunena.org</authorUrl>
+	<creationDate>2026-12</creationDate>
+	<copyright>(C) 2026 Kunena Team</copyright>
+	<license>GNU General Public License version 3 or later</license>
+	<version>1.0.0</version>
+	<description>PLG_KUNENA_WEBHOOKS_XML_DESCRIPTION</description>
+	<namespace path="src">Kunena\Plugin\Kunena\Webhooks</namespace>
+	<php_minimum>8.1</php_minimum>
+	<files>
+		<folder plugin="webhooks">services</folder>
+		<folder>language</folder>
+		<folder>src</folder>
+	</files>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field
+					name="targets"
+					type="subform"
+					multiple="true"
+					layout="joomla.form.field.subform.repeatable"
+					buttons="add,remove,move"
+					label="PLG_KUNENA_WEBHOOKS_TARGETS"
+					description="PLG_KUNENA_WEBHOOKS_TARGETS_DESC"
+					>
+					<form addruleprefix="Kunena\Plugin\Kunena\Webhooks\Rule" addfieldprefix="Kunena\Forum\Administrator\Field">
+						<field
+							name="title"
+							type="text"
+							required="true"
+							maxlength="100"
+							label="PLG_KUNENA_WEBHOOKS_TARGET_TITLE"
+							description="PLG_KUNENA_WEBHOOKS_TARGET_TITLE_DESC"
+						/>
+						<field
+							name="enabled"
+							type="radio"
+							default="1"
+							layout="joomla.form.field.radio.switcher"
+							filter="integer"
+							label="PLG_KUNENA_WEBHOOKS_TARGET_ENABLED"
+							>
+							<option value="0">JNO</option>
+							<option value="1">JYES</option>
+						</field>
+						<field
+							name="url"
+							type="url"
+							required="true"
+							filter="url"
+							validate="webhookurl"
+							message="PLG_KUNENA_WEBHOOKS_ERROR_URL"
+							label="PLG_KUNENA_WEBHOOKS_TARGET_URL"
+							description="PLG_KUNENA_WEBHOOKS_TARGET_URL_DESC"
+						/>
+						<field
+							name="format"
+							type="list"
+							default="discord"
+							label="PLG_KUNENA_WEBHOOKS_TARGET_FORMAT"
+							description="PLG_KUNENA_WEBHOOKS_TARGET_FORMAT_DESC"
+							>
+							<option value="discord">PLG_KUNENA_WEBHOOKS_FORMAT_DISCORD</option>
+							<option value="slack">PLG_KUNENA_WEBHOOKS_FORMAT_SLACK</option>
+							<option value="teams">PLG_KUNENA_WEBHOOKS_FORMAT_TEAMS</option>
+							<option value="matrix">PLG_KUNENA_WEBHOOKS_FORMAT_MATRIX</option>
+							<option value="json">PLG_KUNENA_WEBHOOKS_FORMAT_JSON</option>
+						</field>
+						<field
+							name="secret"
+							type="password"
+							autocomplete="new-password"
+							filter="raw"
+							maxlength="200"
+							showon="format:json"
+							label="PLG_KUNENA_WEBHOOKS_TARGET_SECRET"
+							description="PLG_KUNENA_WEBHOOKS_TARGET_SECRET_DESC"
+						/>
+						<field
+							name="events"
+							type="checkboxes"
+							default="topic,reply"
+							label="PLG_KUNENA_WEBHOOKS_TARGET_EVENTS"
+							description="PLG_KUNENA_WEBHOOKS_TARGET_EVENTS_DESC"
+							>
+							<option value="topic">PLG_KUNENA_WEBHOOKS_EVENT_TOPIC</option>
+							<option value="reply">PLG_KUNENA_WEBHOOKS_EVENT_REPLY</option>
+							<option value="pending">PLG_KUNENA_WEBHOOKS_EVENT_PENDING</option>
+							<option value="report">PLG_KUNENA_WEBHOOKS_EVENT_REPORT</option>
+						</field>
+						<field
+							name="categories"
+							type="kunenacategorylist"
+							multiple="true"
+							size="8"
+							class="form-select"
+							label="PLG_KUNENA_WEBHOOKS_TARGET_CATEGORIES"
+							description="PLG_KUNENA_WEBHOOKS_TARGET_CATEGORIES_DESC"
+						/>
+						<field
+							name="staff"
+							type="radio"
+							default="0"
+							layout="joomla.form.field.radio.switcher"
+							filter="integer"
+							label="PLG_KUNENA_WEBHOOKS_TARGET_STAFF"
+							description="PLG_KUNENA_WEBHOOKS_TARGET_STAFF_DESC"
+							>
+							<option value="0">JNO</option>
+							<option value="1">JYES</option>
+						</field>
+					</form>
+				</field>
+			</fieldset>
+			<fieldset name="advanced">
+				<field
+					name="excerpt"
+					type="number"
+					default="0"
+					min="0"
+					max="500"
+					filter="integer"
+					label="PLG_KUNENA_WEBHOOKS_EXCERPT"
+					description="PLG_KUNENA_WEBHOOKS_EXCERPT_DESC"
+				/>
+				<field
+					name="timeout"
+					type="number"
+					default="3"
+					min="1"
+					max="10"
+					filter="integer"
+					label="PLG_KUNENA_WEBHOOKS_TIMEOUT"
+					description="PLG_KUNENA_WEBHOOKS_TIMEOUT_DESC"
+				/>
+				<field
+					name="allow_private"
+					type="radio"
+					default="0"
+					layout="joomla.form.field.radio.switcher"
+					filter="integer"
+					label="PLG_KUNENA_WEBHOOKS_ALLOW_PRIVATE"
+					description="PLG_KUNENA_WEBHOOKS_ALLOW_PRIVATE_DESC"
+					>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+			</fieldset>
+		</fields>
+	</config>
+	<updateservers>
+		<server type="extension" priority="1" name="Kunena Webhooks">https://www.kunena.org/index.php?option=com_kunenaextensions&amp;view=updates&amp;format=xml&amp;element=webhooks&amp;folder=kunena</server>
+	</updateservers>
+</extension>
