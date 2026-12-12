@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="actionlog" method="upgrade">
+	<name>plg_actionlog_kunena</name>
+	<author>Kunena Team</author>
+	<authorUrl>https://www.kunena.org</authorUrl>
+	<creationDate>2026-12</creationDate>
+	<copyright>(C) 2026 Kunena Team</copyright>
+	<license>GNU General Public License version 3 or later</license>
+	<version>1.0.0</version>
+	<description>PLG_ACTIONLOG_KUNENA_XML_DESCRIPTION</description>
+	<namespace path="src">Kunena\Plugin\Actionlog\Kunena</namespace>
+	<php_minimum>8.1</php_minimum>
+	<scriptfile>script.php</scriptfile>
+	<files>
+		<folder plugin="kunena">services</folder>
+		<folder>language</folder>
+		<folder>src</folder>
+	</files>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field
+					name="note"
+					type="note"
+					class="alert alert-info"
+					description="PLG_ACTIONLOG_KUNENA_NOTE_DESC"
+				/>
+				<field
+					name="own"
+					type="radio"
+					default="0"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_ACTIONLOG_KUNENA_OWN"
+					description="PLG_ACTIONLOG_KUNENA_OWN_DESC"
+					filter="integer"
+					>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="categories"
+					type="radio"
+					default="1"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_ACTIONLOG_KUNENA_CATEGORIES"
+					description="PLG_ACTIONLOG_KUNENA_CATEGORIES_DESC"
+					filter="integer"
+					>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="bans"
+					type="radio"
+					default="1"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_ACTIONLOG_KUNENA_BANS"
+					description="PLG_ACTIONLOG_KUNENA_BANS_DESC"
+					filter="integer"
+					>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+			</fieldset>
+		</fields>
+	</config>
+	<updateservers>
+		<server type="extension" priority="1" name="Kunena Action Log">https://www.kunena.org/index.php?option=com_kunenaextensions&amp;view=updates&amp;format=xml&amp;element=kunena&amp;folder=actionlog</server>
+	</updateservers>
+</extension>
