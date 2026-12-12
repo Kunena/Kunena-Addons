@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="content" method="upgrade">
+	<name>plg_content_kunenaembed</name>
+	<author>Kunena Team</author>
+	<authorUrl>https://www.kunena.org</authorUrl>
+	<creationDate>2026-12</creationDate>
+	<copyright>(C) 2026 Kunena Team</copyright>
+	<license>GNU General Public License version 3 or later</license>
+	<version>1.0.0</version>
+	<description>PLG_CONTENT_KUNENAEMBED_XML_DESCRIPTION</description>
+	<namespace path="src">Kunena\Plugin\Content\Kunenaembed</namespace>
+	<php_minimum>8.1</php_minimum>
+	<files>
+		<folder plugin="kunenaembed">services</folder>
+		<folder>language</folder>
+		<folder>media</folder>
+		<folder>src</folder>
+		<folder>tmpl</folder>
+	</files>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field
+					name="posts"
+					type="number"
+					default="0"
+					min="0"
+					max="10"
+					filter="integer"
+					label="PLG_CONTENT_KUNENAEMBED_POSTS"
+					description="PLG_CONTENT_KUNENAEMBED_POSTS_DESC"
+				/>
+				<field
+					name="length"
+					type="number"
+					default="0"
+					min="0"
+					filter="integer"
+					label="PLG_CONTENT_KUNENAEMBED_LENGTH"
+					description="PLG_CONTENT_KUNENAEMBED_LENGTH_DESC"
+				/>
+				<field
+					name="limit"
+					type="number"
+					default="5"
+					min="1"
+					max="20"
+					filter="integer"
+					label="PLG_CONTENT_KUNENAEMBED_LIMIT"
+					description="PLG_CONTENT_KUNENAEMBED_LIMIT_DESC"
+				/>
+				<field
+					name="subcategories"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					default="1"
+					filter="integer"
+					label="PLG_CONTENT_KUNENAEMBED_SUBCATEGORIES"
+					description="PLG_CONTENT_KUNENAEMBED_SUBCATEGORIES_DESC"
+					>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="order"
+					type="list"
+					default="active"
+					label="PLG_CONTENT_KUNENAEMBED_ORDER"
+					description="PLG_CONTENT_KUNENAEMBED_ORDER_DESC"
+					>
+					<option value="active">PLG_CONTENT_KUNENAEMBED_ORDER_ACTIVE</option>
+					<option value="new">PLG_CONTENT_KUNENAEMBED_ORDER_NEW</option>
+				</field>
+				<field
+					name="cache"
+					type="number"
+					default="15"
+					min="0"
+					filter="integer"
+					label="PLG_CONTENT_KUNENAEMBED_CACHE"
+					description="PLG_CONTENT_KUNENAEMBED_CACHE_DESC"
+				/>
+			</fieldset>
+		</fields>
+	</config>
+	<updateservers>
+		<server type="extension" priority="1" name="Kunena Topic Embed">https://www.kunena.org/index.php?option=com_kunenaextensions&amp;view=updates&amp;format=xml&amp;element=kunenaembed&amp;folder=content</server>
+	</updateservers>
+</extension>
