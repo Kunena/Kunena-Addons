@@ -2,11 +2,11 @@ name: Kunena Addons Nightly Build
 
 on:
   schedule:
-    - cron: '30 23 * * *' # elke dag 23:30 UTC
+    - cron: '30 23 * * *' # Runs at 23:30 UTC
   workflow_dispatch:
     inputs:
       branch:
-        description: 'Branch van Kunena-Addons'
+        description: 'Branch Kunena-Addons'
         default: 'K8.0'
 
 permissions:
