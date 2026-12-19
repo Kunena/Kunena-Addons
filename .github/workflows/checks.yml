@@ -1,0 +1,44 @@
+name: Checks
+
+on:
+  push:
+    branches: ['K*']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.4', '8.5']
+
+    name: PHP ${{ matrix.php }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+
+      - name: Syntax of the PHP files
+        run: git ls-files '*.php' | xargs -n1 -P4 php -l | (! grep -v '^No syntax errors')
+
+      - name: Syntax of the JavaScript files
+        run: git ls-files '*.js' | xargs -r -n1 node --check
+
+      - name: Manifests and languages
+        run: php tests/check.php
