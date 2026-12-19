@@ -25,6 +25,7 @@ use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
@@ -610,7 +611,7 @@ class KunenaDiscussHelper
             $category = KunenaCategoryHelper::get($catid);
 
             if (!$category->isAuthorised('read')) {
-                $this->debug("showPlugin: Kunena Category {$catid} said {$category->getError()}");
+                $this->debug("showPlugin: Kunena Category {$catid} is not readable for this user");
 
                 return '';
             }
@@ -881,13 +882,7 @@ class KunenaDiscussHelper
             }
         }
 
-        $success = $message->save();
-
-        if (!$success) {
-            $this->debug("showPlugin: Error:" . $message->getError());
-
-            $this->plugin->application->enqueueMessage($message->getError(), 'error');
-
+        if (!$this->saveMessage($message)) {
             return \false;
         }
 
@@ -895,6 +890,33 @@ class KunenaDiscussHelper
         $this->createReference($row, $topic->id);
 
         return $topic;
+    }
+
+    /**
+     * Saves a message. Kunena 8.0 refuses one (flood protection, the same text twice...) with an exception: the visitor sees
+     * the reason on the page of the article, not an error page.
+     *
+     * @param   KunenaMessage  $message  The message
+     *
+     * @return  boolean  False when Kunena refused the message
+     * @since   Kunena 8.0
+     */
+    protected function saveMessage(KunenaMessage $message): bool
+    {
+        try {
+            if ($message->save()) {
+                return \true;
+            }
+
+            $reason = Text::_('COM_KUNENA_LIB_MESSAGE_ERROR_NOT_SAVED');
+        } catch (\Exception $e) {
+            $reason = $e->getMessage();
+        }
+
+        $this->debug("saveMessage: can't save message: " . $reason);
+        $this->plugin->application->enqueueMessage($reason, 'error');
+
+        return \false;
     }
 
     /**
@@ -994,6 +1016,13 @@ class KunenaDiscussHelper
             $this->debug("replyTopic: Create topic");
 
             $topic = $this->createTopic($row, $category, $subject);
+
+            if ($topic === \false) {
+                $app->setUserState('plg_content_kunenadiscuss.form.data', $data);
+                $app->redirect($return);
+
+                return \false;
+            }
         }
 
         $params = [
@@ -1004,12 +1033,10 @@ class KunenaDiscussHelper
         ];
 
         $message = $topic->newReply($params);
-        $success = $message->save();
 
-        if (!$success) {
-            $this->debug("replyTopic: can't save message: " . $message->getError());
-
-            $app->enqueueMessage($message->getError(), 'error');
+        if (!$this->saveMessage($message)) {
+            // The text stays in the form.
+            $app->setUserState('plg_content_kunenadiscuss.form.data', $data);
             $app->redirect($return);
 
             return \false;
