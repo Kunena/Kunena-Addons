@@ -1,0 +1,65 @@
+name: Kunena Addons Nightly Build
+
+on:
+  schedule:
+    - cron: '30 23 * * *' # elke dag 23:30 UTC
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Branch van Kunena-Addons'
+        default: 'K8.0'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Kunena-Addons
+        uses: actions/checkout@v7
+        with:
+          repository: Kunena/Kunena-Addons
+          ref: ${{ inputs.branch || 'K8.0' }}
+
+      - name: Build zips
+        run: |
+          DATE=$(date -u +%Y-%m-%d)
+          YEAR=$(date -u +%Y)
+          OUT="$PWD/dist"
+          mkdir -p "$OUT"
+
+          for BUILD in modules/*/build plugins/*/*/build; do
+            DIR=$(dirname "$BUILD")
+            NAME=$(basename "$DIR")
+
+            case "$DIR" in
+              modules/*) XML="$DIR/mod_$NAME.xml"; ZIP="mod_$NAME" ;;
+              *)         XML="$DIR/$NAME.xml";     ZIP="plg_$(basename "$(dirname "$DIR")")_$NAME" ;;
+            esac
+
+            VERSION=$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' "$XML" | head -1)
+            TMP=$(mktemp -d)
+            cp -r "$DIR/." "$TMP"
+            rm -rf "$TMP/build"
+
+            grep -rlIE '@(kunenaversion(date|name|build)?|currentyear)@' "$TMP" | while read -r FILE; do
+              sed -i \
+                -e "s/@kunenaversiondate@/$DATE/g" \
+                -e "s/@kunenaversionname@/Nightly/g" \
+                -e "s/@kunenaversionbuild@/$VERSION/g" \
+                -e "s/@kunenaversion@/$VERSION/g" \
+                -e "s/@currentyear@/$YEAR/g" "$FILE"
+            done
+
+            (cd "$TMP" && zip -qr "$OUT/${ZIP}_${VERSION}_${DATE}.zip" .)
+            echo "${ZIP} ${VERSION}"
+          done
+
+      - name: Upload zips
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: kunena-addons-nightly
+          path: dist/
+          retention-days: 14
