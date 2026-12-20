@@ -223,6 +223,7 @@ class KunenaAccessCommunity extends KunenaAccessAbstract
     {
         $db    = Factory::getContainer()->get('DatabaseDriver');
         $query = $db->createQuery();
+        // The constant is JomSocial's, which may not define it on the console.
         // One list of columns: select() takes one argument, so the category and the role were left out, and the administrators of
         // the groups got no rights in the categories of their groups.
         $query->select([$db->quoteName('g.memberid', 'user_id'), $db->quoteName('c.id', 'category_id'), KunenaForum::ADMINISTRATOR . ' AS role'])
@@ -230,7 +231,7 @@ class KunenaAccessCommunity extends KunenaAccessAbstract
             ->innerJoin($db->quoteName('#__community_groups_members', 'g') . ' ON ' . $db->quoteName('c.accesstype') . ' = ' . $db->quote('jomsocial') . ' AND ' . $db->quoteName('c.access') . ' = ' . $db->quoteName('g.groupid'))
             ->where($db->quoteName('c.published') . ' = 1')
             ->andWhere($db->quoteName('g.approved') . ' = 1')
-            ->andWhere($db->quoteName('g.permissions') . ' = ' . $db->quote(COMMUNITY_GROUP_ADMIN));
+            ->andWhere($db->quoteName('g.permissions') . ' = ' . $db->quote(\defined('COMMUNITY_GROUP_ADMIN') ? COMMUNITY_GROUP_ADMIN : 1));
         $db->setQuery($query);
 
         $list = [];
