@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE kinstall>
+<kinstall type="kunena-template" version="4.0" method="upgrade">
+    <name>Boilerplate</name>
+    <version>1.0.0</version>
+    <creationDate>2026-12-13</creationDate>
+    <author>Kunena Team</author>
+    <authorEmail>team@kunena.org</authorEmail>
+    <authorUrl>https://www.kunena.org</authorUrl>
+    <copyright>Kunena Team</copyright>
+    <license>GNU/GPL</license>
+    <description>A starting point for your own Kunena template: everything comes from Agora, and you change only what you need.</description>
+    <targetversion version="8.0" />
+</kinstall>

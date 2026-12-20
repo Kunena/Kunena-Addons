@@ -21,6 +21,11 @@ These plugins came with Kunena up to 7.1. Since Kunena 8.0 they are add-ons, in 
 | `easysocial` | `plg_kunena_easysocial` | EasySocial |
 | `uddeim` | `plg_kunena_uddeim` | UddeIM |
 
+## TEMPLATES
+
+`templates/boilerplate` is a starting point for a Kunena 8 template of your own, on top of Agora: its [README](templates/boilerplate/README.md)
+says how to make it yours.
+
 ## TRANSLATIONS
 
 Kunena is on Crowdin - Help us to translate : https://crowdin.com/project/kunena-addons/
