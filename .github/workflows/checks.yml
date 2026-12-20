@@ -42,3 +42,65 @@ jobs:
 
       - name: Manifests and languages
         run: php tests/check.php
+
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    name: Tests of the integrations
+
+    env:
+      # The minimum version of Kunena 8.0.
+      JOOMLA_VERSION: '6.2.2'
+      KUNENA_TEST_DB_HOST: 127.0.0.1
+      KUNENA_TEST_DB_NAME: kunena_phpunit
+      KUNENA_TEST_DB_USER: root
+      KUNENA_TEST_DB_PASSWORD: root
+
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          path: addons
+
+      - name: Checkout Kunena
+        # Its library, and the base classes of its tests.
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: Kunena/Kunena-Forum
+          ref: K8.0
+          path: kunena
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: intl, fileinfo, mbstring, mysqli, gd, zip, dom, simplexml
+          coverage: none
+
+      - name: Composer install of Kunena
+        working-directory: kunena
+        run: composer install --no-progress --no-interaction --optimize-autoloader
+
+      - name: Unpack Joomla and link Kunena into it
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/joomla.zip" "https://github.com/joomla/joomla-cms/releases/download/$JOOMLA_VERSION/Joomla_$JOOMLA_VERSION-Stable-Full_Package.zip"
+          unzip -q "$RUNNER_TEMP/joomla.zip" -d "$RUNNER_TEMP/joomla"
+          bash kunena/tests/link-joomla.sh "$RUNNER_TEMP/joomla"
+          echo "KUNENA_TEST_JOOMLA=$RUNNER_TEMP/joomla" >> "$GITHUB_ENV"
+
+      - name: Tests
+        working-directory: addons
+        run: ../kunena/vendor/bin/phpunit -c phpunit.xml.dist --no-progress --fail-on-skipped
