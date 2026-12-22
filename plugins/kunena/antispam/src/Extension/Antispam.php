@@ -107,7 +107,8 @@ class Antispam extends CMSPlugin implements SubscriberInterface
                 'email'     => $userid ? $this->emailOf($userid) : (string) $message->email,
                 'ip'        => $event->getIp(),
                 'subject'   => (string) $message->subject,
-                'text'      => (string) $message->message,
+                // With the private part of the post, which the message does not have.
+                'text'      => trim($message->message . "\n" . (method_exists($event, 'getPrivateText') ? $event->getPrivateText() : '')),
                 'category'  => (int) $category->id,
                 'topic'     => $event->isNewTopic() ? 0 : (int) $event->getTopic()->id,
             ];
