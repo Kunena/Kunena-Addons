@@ -27,6 +27,6 @@ $loader = require $kunena . '/vendor/autoload.php';
 $loader->addPsr4('Kunena\\Addons\\Tests\\', __DIR__ . '/');
 
 // The classes of the integrations are those of this checkout, also when the Joomla has its own copy of the plugin, or none.
-foreach (['Community', 'Comprofiler', 'Easyblog', 'Easysocial', 'Uddeim'] as $plugin) {
+foreach (['Community', 'Comprofiler', 'Easyblog', 'Easysocial'] as $plugin) {
     $loader->addPsr4('Kunena\\Forum\\Plugin\\Kunena\\' . $plugin . '\\', \dirname(__DIR__) . '/plugins/kunena/' . strtolower($plugin) . '/src/');
 }

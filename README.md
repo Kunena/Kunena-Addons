@@ -19,7 +19,6 @@ These plugins came with Kunena up to 7.1. Since Kunena 8.0 they are add-ons, in 
 | `community` | `plg_kunena_community` | JomSocial |
 | `easyblog` | `plg_kunena_easyblog` | EasyBlog |
 | `easysocial` | `plg_kunena_easysocial` | EasySocial |
-| `uddeim` | `plg_kunena_uddeim` | UddeIM |
 
 ## TEMPLATES
 
