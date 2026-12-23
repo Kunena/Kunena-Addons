@@ -77,7 +77,7 @@ defined('_JEXEC') or die();
                 </ul>
             </div>
             <div class="klogin-links">
-                <input type="submit" name="Submit" class="btn btn-default btn-primary" value="<?php echo Text::_('MOD_KUNENALOGIN_BUTTON_LOGOUT'); ?>" />
+                <input type="submit" name="Submit" class="btn btn-primary" value="<?php echo Text::_('MOD_KUNENALOGIN_BUTTON_LOGOUT'); ?>" />
             </div>
         </form>
 
@@ -131,7 +131,7 @@ defined('_JEXEC') or die();
                 <?php endif; ?>
                 <div id="form-login-submit" class="control-group center">
                     <p>
-                        <button type="submit" tabindex="3" name="submit" class="btn btn-primary btn">
+                        <button type="submit" tabindex="3" name="submit" class="btn btn-primary">
                             <?php echo Text::_('MOD_KUNENALOGIN_BUTTON_LOGIN'); ?>
                         </button>
                     </p>
