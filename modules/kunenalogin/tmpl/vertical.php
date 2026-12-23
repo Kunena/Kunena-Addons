@@ -121,7 +121,7 @@ defined('_JEXEC') or die();
                     <div id="form-login-remember" class="control-group center">
                         <div class="controls">
                             <div class="input-prepend input-append">
-                                <input id="login-remember" type="checkbox" name="remember" class="inputbox" value="yes" />
+                                <input id="login-remember" type="checkbox" name="rememberme" class="inputbox" value="yes" />
                                 <label for="login-remember" class="control-label">
                                     <?php echo Text::_('MOD_KUNENALOGIN_REMEMBER_ME'); ?>
                                 </label>
