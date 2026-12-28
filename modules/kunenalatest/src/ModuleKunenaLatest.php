@@ -53,6 +53,12 @@ class ModuleKunenaLatest extends KunenaModule
         $categories = $this->params->get('category_id', 0);
         $this->params->set('limitstart', 0);
         $this->params->set('limit', $this->params->get('nbpost', 5));
+
+        // "Hide categories" with "All categories" (the value 0, the default) hides none: the list of the posts was empty.
+        if ((int) $this->params->get('sh_category_id_in', 1) === 2) {
+            $categories = array_values(array_filter(array_map('intval', (array) $categories), static fn (int $id): bool => $id > 0));
+        }
+
         $this->params->set('topics_categories_klatest', $categories);
         $this->params->set('topics_catselection_klatest', $this->params->get('sh_category_id_in', 1));
         $this->params->set('topics_time', $this->params->get('show_list_time', 168));
