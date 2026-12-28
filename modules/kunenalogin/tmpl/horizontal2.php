@@ -118,7 +118,7 @@ defined('_JEXEC') or die();
                             ?>
                             <dd class="klogin-form-login-remember">
                                 <label for="klogin-remember">
-                                    <input id="klogin-remember" class="klogin-remember" type="checkbox" name="remember" value="yes"
+                                    <input id="klogin-remember" class="klogin-remember" type="checkbox" name="rememberme" value="yes"
                                         alt="<?php echo Text::_('MOD_KUNENALOGIN_REMEMBER_ME') ?>" />
                                     <?php echo Text::_('MOD_KUNENALOGIN_REMEMBER_ME') ?>
                                 </label>
