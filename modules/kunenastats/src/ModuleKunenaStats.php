@@ -176,6 +176,12 @@ class ModuleKunenaStats extends KunenaModule
 		$profile = KunenaFactory::getProfile();
 		$link    = $profile->getUserListURL($action, true);
 
+		// No address: a guest who may not see the list of the members. The link opened the same page again.
+		if (!$link)
+		{
+			return (string) $name;
+		}
+
 		return "<a href=\"{$link}\" title=\"{$title}\" rel=\"{$rel}\">{$name}</a>";
 	}
 
