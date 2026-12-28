@@ -16,6 +16,8 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Database\DatabaseInterface;
+use Joomla\Database\ParameterType;
+use Joomla\Database\QueryInterface;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Date\KunenaDate;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
@@ -25,10 +27,12 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Poll\KunenaPollHelper as KunenaPolls;
 use Kunena\Forum\Libraries\Html\KunenaParser;
+use Kunena\Forum\Libraries\Language\KunenaMultilanguage;
 use Kunena\Forum\Libraries\Login\KunenaLogin;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
+use Kunena\Forum\Libraries\User\KunenaUserIgnore;
 
 \defined('_JEXEC') or die;
 
@@ -181,8 +185,33 @@ class KunenapollHelper
             ->order($db->quoteName('p.id') . ' DESC')
             ->bind(':now', $now)
             ->setLimit($limit);
+        self::onlyListed($query);
 
         return array_map('intval', $db->setQuery($query)->loadColumn());
+    }
+
+    /**
+     * Leaves out the topics which the lists of the forum leave out too: those of another language on a site with several ones, and
+     * those of the users whom the visitor ignores.
+     *
+     * @param   QueryInterface  $query  A query with the topics as "t".
+     */
+    private static function onlyListed(QueryInterface $query): void
+    {
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
+
+        // Kunena 7.1 has neither of them.
+        if (class_exists(KunenaUserIgnore::class)) {
+            $ignored = KunenaUserIgnore::getIgnored((int) KunenaUserHelper::getMyself()->userid);
+
+            if ($ignored) {
+                $query->whereNotIn($db->quoteName('t.first_post_userid'), $ignored);
+            }
+        }
+
+        if (class_exists(KunenaMultilanguage::class) && KunenaMultilanguage::isEnabled()) {
+            $query->whereIn($db->quoteName('t.language'), [KunenaMultilanguage::ALL, KunenaMultilanguage::getCurrent()], ParameterType::STRING);
+        }
     }
 
     /**

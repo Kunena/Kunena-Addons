@@ -30,3 +30,8 @@ $loader->addPsr4('Kunena\\Addons\\Tests\\', __DIR__ . '/');
 foreach (['Community', 'Comprofiler', 'Easyblog', 'Easysocial'] as $plugin) {
     $loader->addPsr4('Kunena\\Forum\\Plugin\\Kunena\\' . $plugin . '\\', \dirname(__DIR__) . '/plugins/kunena/' . strtolower($plugin) . '/src/');
 }
+
+// The modules.
+foreach (['KunenaHotTopics', 'KunenaLatest', 'KunenaPoll', 'KunenaStats'] as $module) {
+    $loader->addPsr4('Kunena\\Module\\' . $module . '\\Site\\', \dirname(__DIR__) . '/modules/' . strtolower($module) . '/src/');
+}

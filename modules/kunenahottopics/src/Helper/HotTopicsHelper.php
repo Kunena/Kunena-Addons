@@ -11,11 +11,15 @@ namespace Kunena\Module\KunenaHotTopics\Site\Helper;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
+use Joomla\Database\QueryInterface;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
+use Kunena\Forum\Libraries\Language\KunenaMultilanguage;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
+use Kunena\Forum\Libraries\User\KunenaUserIgnore;
 
 \defined('_JEXEC') or die;
 
@@ -178,6 +182,7 @@ final class HotTopicsHelper
             ->order([$db->quoteName('hits') . ' DESC', 'MAX(' . $db->quoteName('m.time') . ') DESC'])
             ->bind(':since', $since, ParameterType::INTEGER)
             ->setLimit($limit);
+        self::onlyListed($query);
 
         return array_map('intval', $db->setQuery($query)->loadAssocList('id', 'hits'));
     }
@@ -201,7 +206,32 @@ final class HotTopicsHelper
             ->order([$db->quoteName('t.hits') . ' DESC', $db->quoteName('t.last_post_time') . ' DESC'])
             ->bind(':since', $since, ParameterType::INTEGER)
             ->setLimit($limit);
+        self::onlyListed($query);
 
         return array_map('intval', $db->setQuery($query)->loadAssocList('id', 'hits'));
+    }
+
+    /**
+     * Leaves out the topics which the lists of the forum leave out too: those of another language on a site with several ones, and
+     * those of the users whom the visitor ignores.
+     *
+     * @param   QueryInterface  $query  A query with the topics as "t".
+     */
+    private static function onlyListed(QueryInterface $query): void
+    {
+        $db = Factory::getContainer()->get(DatabaseInterface::class);
+
+        // Kunena 7.1 has neither of them.
+        if (class_exists(KunenaUserIgnore::class)) {
+            $ignored = KunenaUserIgnore::getIgnored((int) KunenaUserHelper::getMyself()->userid);
+
+            if ($ignored) {
+                $query->whereNotIn($db->quoteName('t.first_post_userid'), $ignored);
+            }
+        }
+
+        if (class_exists(KunenaMultilanguage::class) && KunenaMultilanguage::isEnabled()) {
+            $query->whereIn($db->quoteName('t.language'), [KunenaMultilanguage::ALL, KunenaMultilanguage::getCurrent()], ParameterType::STRING);
+        }
     }
 }

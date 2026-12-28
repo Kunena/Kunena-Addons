@@ -39,7 +39,7 @@ php tests/check.php
 
 It needs only PHP. It checks the syntax, the files named in the manifests, and the texts of all languages.
 
-The integrations have PHPUnit tests too. They need a checkout of Kunena 8.0 with its `vendor` folder (`../kunena`, or the one in
+The integrations and the modules have PHPUnit tests too. They need a checkout of Kunena 8.0 with its `vendor` folder (`../kunena`, or the one in
 `KUNENA_CHECKOUT`) and the files of a Joomla (`KUNENA_TEST_JOOMLA`):
 
 ```bash
