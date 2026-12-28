@@ -59,7 +59,7 @@ $topic = $this->topic;
             }
 
             if ($this->params->get('sh_locked') && $this->topic->locked) {
-                echo '<span ' . KunenaTemplate::getInstance()->tooltips(true) . ' title="' . Text::_('COM_KUNENA_GEN_LOCKED_TOPIC') . '">' . KunenaIcons::lock() . '</span>';
+                echo '<span ' . KunenaTemplate::getInstance()->tooltips(true) . ' title="' . Text::_('COM_KUNENA_LOCKED_TOPIC') . '">' . KunenaIcons::lock() . '</span>';
             }
 
             if ($this->params->get('sh_favorite') && $this->topic->getUserTopic()->favorite) {
