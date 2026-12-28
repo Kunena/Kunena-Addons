@@ -110,9 +110,26 @@ class ModuleKunenaStats extends KunenaModule
 		return $items;
 	}
 
+	/**
+	 * Shorten the text of a link. An entity (&amp;) counts as one character and is never cut in the middle, and the dots are only there
+	 * when something is left out.
+	 *
+	 * @param   string  $link  The link.
+	 * @param   mixed   $len   The number of characters, 0 or empty for the whole text.
+	 *
+	 * @return  string
+	 */
 	public function shortenLink($link, $len)
 	{
-		return preg_replace('/>([^<]{' . $len . '})[^<]*</u', '>\1...<', $link);
+		$len = (int) $len;
+
+		// No length: the whole text.
+		if ($len < 1)
+		{
+			return $link;
+		}
+
+		return preg_replace('/>((?>&(?:#\d+|#x[\da-f]+|[a-z][a-z\d]*);|[^<]){' . min($len, 1000) . '})[^<]+</iu', '>\1...<', $link) ?? $link;
 	}
 
 	/**
