@@ -48,7 +48,7 @@ defined('_JEXEC') or die();
                         </li>
                     <?php endif; ?>
                     <li class="klogin-logout-button">
-                        <input type="submit" name="Submit" class="kbutton" value="<?php echo Text::_('MOD_KUNENALOGIN_BUTTON_LOGOUT'); ?>" />
+                        <button type="submit" name="Submit" class="btn btn-primary"><?php echo Text::_('MOD_KUNENALOGIN_BUTTON_LOGOUT'); ?></button>
                     </li>
                 </ul>
             </div>
@@ -88,24 +88,25 @@ defined('_JEXEC') or die();
             <?php echo $this->params->get('pretext'); ?>
             <ul class="klogin-logoutfield">
                 <li class="klogout-uname">
-                <span class="klogin-form-login-username">
-                    <label for="klogin-username"><?php // Echo JText::_('MOD_KUNENALOGIN_USERNAME') ?></label>
-                    <input id="klogin-username" class="klogin-username" type="text" name="username" class="inputbox" alt="username" size="18" value="<?php echo Text::_('MOD_KUNENALOGIN_USERNAME'); ?>" onblur="if(this.value=='') this.value='<?php echo Text::_('MOD_KUNENALOGIN_USERNAME'); ?>';" onfocus="if(this.value=='<?php echo Text::_('MOD_KUNENALOGIN_USERNAME'); ?>') this.value='';" />
-                </span>
-                    <?php if ($this->remember) :
-                        ?>
-                        <span class="klogin-form-login-remember"><label for="klogin-remember">
-                                <input id="klogin-remember" class="klogin-remember" type="checkbox" name="remember" value="yes" alt="<?php echo Text::_('MOD_KUNENALOGIN_REMEMBER_ME') ?>" />
-                                <?php echo Text::_('MOD_KUNENALOGIN_REMEMBER_ME') ?></label>
-                </span>
-                    <?php endif; ?>
+                    <span class="klogin-form-login-username">
+                        <input id="klogin-username" class="klogin-username inputbox" type="text" name="username" size="18" placeholder="<?php echo Text::_('MOD_KUNENALOGIN_USERNAME'); ?>" aria-label="<?php echo Text::_('MOD_KUNENALOGIN_USERNAME'); ?>" />
+                    </span>
                 </li>
                 <li class="klogout-pwd">
-                <span class="klogin-form-login-password">
-                    <label for="klogin-passwd"><?php // Echo JText::_('MOD_KUNENALOGIN_PASSWORD') ?></label>
-                    <input id="klogin-passwd" class="klogin-passwd" type="password" name="password" class="kinputbox" size="18" alt="password" value="<?php echo Text::_('MOD_KUNENALOGIN_PASSWORD'); ?>" onblur="if(this.value=='') this.value='<?php echo Text::_('MOD_KUNENALOGIN_PASSWORD'); ?>';" onfocus="if(this.value=='<?php echo Text::_('MOD_KUNENALOGIN_PASSWORD'); ?>') this.value='';" />
-                </span>
-                    <input type="submit" name="Submit" class="kbutton" value="<?php echo Text::_('MOD_KUNENALOGIN_BUTTON_LOGIN') ?>" />
+                    <span class="klogin-form-login-password">
+                        <input id="klogin-passwd" class="klogin-passwd kinputbox" type="password" name="password" size="18" placeholder="<?php echo Text::_('MOD_KUNENALOGIN_PASSWORD'); ?>" aria-label="<?php echo Text::_('MOD_KUNENALOGIN_PASSWORD'); ?>" />
+                    </span>
+                </li>
+                <?php if ($this->remember) : ?>
+                    <li class="klogin-form-login-remember">
+                        <label for="klogin-remember">
+                            <input id="klogin-remember" class="klogin-remember" type="checkbox" name="rememberme" value="yes" />
+                            <?php echo Text::_('MOD_KUNENALOGIN_REMEMBER_ME'); ?>
+                        </label>
+                    </li>
+                <?php endif; ?>
+                <li class="klogin-login-button">
+                    <button type="submit" name="Submit" class="btn btn-primary"><?php echo Text::_('MOD_KUNENALOGIN_BUTTON_LOGIN'); ?></button>
                 </li>
             </ul>
 
